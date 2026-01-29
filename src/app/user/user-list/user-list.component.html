@@ -1,0 +1,39 @@
+<div class="container mt-4">
+
+<div class="top">
+<h3>User Management</h3>
+<input class="form-control search" placeholder="Search" (input)="search($event)">
+</div>
+
+<div class="mb-3">
+<button class="btn btn-outline-primary me-2" (click)="filterStatus('All')">All</button>
+<button class="btn btn-outline-success me-2" (click)="filterStatus('Active')">Active</button>
+<button class="btn btn-outline-danger" (click)="filterStatus('Inactive')">Inactive</button>
+</div>
+
+<div *ngIf="loading">Loading...</div>
+
+<div class="row">
+
+<div class="col-lg-4 col-md-6 col-sm-12 mb-3" *ngFor="let u of filtered">
+
+<div class="card p-3 user-card">
+
+<h5>{{u.name}}</h5>
+<p>{{u.email}}</p>
+<p>{{u.phone}}</p>
+<p>{{u.company.name}}</p>
+
+<span [class.active]="u.status==='Active'"
+      [class.inactive]="u.status==='Inactive'">
+{{u.status}}
+</span>
+<button class="btn btn-primary mt-2" (click)="view(u.id)">
+ View Profile
+</button>
+</div>
+
+</div>
+</div>
+</div>
+

@@ -1,0 +1,13 @@
+<div class="container mt-4" *ngIf="user">
+
+<h3>{{user.name}}</h3>
+
+<p><b>Email:</b> {{user.email}}</p>
+<p><b>Phone:</b> {{user.phone}}</p>
+<p><b>Website:</b> {{user.website}}</p>
+<p><b>City:</b> {{user.address.city}}</p>
+<p><b>Company:</b> {{user.company.name}}</p>
+
+<a routerLink="/" class="btn btn-secondary mt-3">Back</a>
+
+</div>
